@@ -1,0 +1,67 @@
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--bg);font-size:17px;line-height:1.9;line-break:strict;overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--font-heading);margin:0;line-height:1.5;text-wrap:balance;word-break:auto-phrase}
+p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
+p{text-wrap:pretty}
+p+p{margin-top:1em}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--accent);text-underline-offset:.25em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.note{font-size:15px;color:var(--soft)}
+.site-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px}
+.site-header ul{display:flex;flex-wrap:wrap;gap:4px 24px}
+.site-header a{display:inline-block;padding:8px 0;color:inherit;text-decoration:none}
+.site-header li a:hover,.site-header [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+.brand{font-weight:700;font-size:20px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{--bg:#fff;--ink:#17231e;--soft:#53615a;--accent:#0c5c43;--sun:#ffd23f;--line:#cfd9d3;
+--font-heading:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;--font-body:var(--font-heading)}
+:root{--pad:max(24px,calc((100vw - 1080px)/2))}
+.site-header{background:var(--accent);color:#fff;padding:14px var(--pad)}
+.site-header :focus-visible{outline-color:var(--sun)}
+.hero{background:var(--accent);color:#fff;padding:clamp(48px,9vw,112px) var(--pad) clamp(56px,9vw,120px)}
+.hero h1{word-break:keep-all;font-size:clamp(32px,5.6vw,64px);line-height:1.35;font-weight:700;max-width:13em}
+.hero p{margin-top:28px;font-size:clamp(17px,1.7vw,20px)}
+main>section:not(.hero){padding:clamp(56px,7vw,88px) var(--pad) 0}
+h2{font-size:clamp(25px,3vw,34px);font-weight:700;margin-bottom:28px}
+h3{font-size:20px;font-weight:700}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:32px 40px}
+.values>div{border-top:6px solid var(--sun);padding-top:18px}
+.values p,.works p{margin-top:10px}
+#product .product{background:#e9f0ec;display:grid;grid-template-columns:1.7fr 1fr;align-items:center}
+.product img{width:100%}
+.product-text{padding:32px}.product-text h3{font-size:28px}
+.links{margin-top:20px;display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;gap:12px;background:var(--accent);color:#fff;text-decoration:none;padding:12px 16px;font-weight:700;font-size:16px;line-height:1.5}
+.links a::after{content:"→"}.links a:hover{background:#08432f}
+.works{margin-top:28px;border-top:1px solid var(--line)}
+.works>div{display:grid;grid-template-columns:1fr 1.5fr;gap:8px 40px;padding:24px 0;border-bottom:1px solid var(--line)}
+.works p{margin-top:0}
+#experience>p{max-width:42em}
+#experience .note{margin-top:24px}
+#contact+*,main:has(#contact)+.site-footer{margin-top:0}
+main>section#contact{background:var(--sun);margin-top:88px;padding-block:64px}
+#contact p{max-width:42em}.mail{font-size:clamp(18px,2.6vw,26px);font-weight:700}#contact .note{color:var(--ink);font-weight:400}
+.site-footer{margin-top:88px;background:var(--ink);color:#fff;padding:24px var(--pad)}
+/* 下のページ */
+.page-title{background:var(--accent);color:#fff}
+main>section.page-title{padding-block:clamp(40px,6vw,72px)}
+.page-title h1{font-size:clamp(30px,4.4vw,48px)}
+.page-title p{margin-top:12px;font-size:19px}
+.page-title img{margin-top:32px;width:100%}
+main>section:not([id],.hero,.page-title)>p,section>h3{max-width:42em}
+section>h3{margin-top:32px}
+section>h3+p{margin-top:8px}
+.to-site{display:inline-flex;gap:32px;background:var(--accent);color:#fff;text-decoration:none;padding:14px 18px;font-weight:700;line-height:1.5}
+.to-site::after{content:"→"}
+.to-site:hover{background:#08432f}
+.profile{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:start}
+.profile h2{margin-bottom:20px}
+.profile h2 .note{font-weight:400}
+.profile .links{grid-template-columns:repeat(2,minmax(0,200px))}
+.facts{border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:8em 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:700}
+@media(max-width:760px){.profile{grid-template-columns:1fr;gap:28px}.profile>img{width:180px}.facts div{grid-template-columns:5em 1fr}
+.values,#product .product,.works>div{grid-template-columns:1fr}.product-text{padding:24px}}
