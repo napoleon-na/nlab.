@@ -3,11 +3,11 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>おれいサインをつくった理由｜N Lab.</title>
+	<title>おれいサインについて｜N Lab.</title>
 	<meta name="description" content="謝礼の受領サインをオンラインでできる「おれいサイン」を、なぜつくり、何を大事にしたかを紹介します。">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="N Lab.">
-	<meta property="og:title" content="おれいサインをつくった理由｜N Lab.">
+	<meta property="og:title" content="おれいサインについて｜N Lab.">
 	<meta property="og:description" content="謝礼の受領サインをオンラインでできる「おれいサイン」を、なぜつくり、何を大事にしたかを紹介します。">
 	<meta property="og:url" content="https://www.napoleon-na.com/oreisign.html">
 	<meta property="og:image" content="https://www.napoleon-na.com/img/og.png">
@@ -43,23 +43,73 @@
 		<section class="split">
 			<h2>考えたこと</h2>
 			<h3>迷わず<wbr>終えられること</h3>
-			<p>会員登録はいりません。メールのURLを開けば、そのままサインまで進めます。</p>
-			<h3>個人の<wbr>情報を<wbr>残さないこと</h3>
-			<p>サインも、署名済みのPDFも、署名した方のメールアドレスも、おれいサインには保存しません。</p>
-			<p class="note">メールの送信を委託している事業者には、送信したメールが最長30日間残ります。</p>
+			<p>メールのURLを開けば、画面の案内に沿ってサインまで進めます。</p>
+			<h3>個人情報を<wbr>残さないこと</h3>
+			<p>会員登録は行いません。サインも、署名済みのPDFも、署名した方のメールアドレスも、おれいサインには保存しません<span class="mark">＊</span>。</p>
+			<p class="note footnote">＊ メールの送信を委託している事業者には、送信したメールが最長30日間残ります。</p>
+			<h3>使い方を<wbr>AIに<wbr>聞けること</h3>
+			<p>使い方や連携の設定は、お使いのAIに案内してもらえます。AIを使う方が増えた今は、ヘルプを充実させるより、AIに渡す文章を用意するほうが、設定がはじめての方にも、日本語以外を使う方にも役立つと考えました。</p>
 			<h3>できないことも<wbr>伝えること</h3>
-			<p>電子署名法に基づく電子署名ではないため、使う前に所属機関へ確認していただくよう、サイトに書いています。</p>
+			<p>電子署名法に基づく電子署名ではないため、使う前に所属機関へ確認していただくよう、サイトに記載しました。</p>
 		</section>
 
 		<section class="split">
-			<h2>仕組み</h2>
-			<p>届いたメールのURLを開き、認証コードで本人確認をして、手書きでサインします。パソコンで開いたときは、スマホに引き継いで書けます。署名済みのPDFは研究者にメールで届き、サインした方も画面から保存できます。</p>
-			<p>実験用のアプリと連携して、案内を自動で送ることもできます。使い方や連携の方法をAIに案内してもらうための文章も用意しました。</p>
+			<h2>できること</h2>
+			<h3>サインする方</h3>
+			<ul class="points">
+				<li>メールのURLを開き、認証コードで本人確認をしてサインできる</li>
+				<li>パソコンで開いても、スマホに引き継いでサインできる</li>
+				<li>控えのPDFをダウンロードできる（表示するかどうかは研究者が設定）</li>
+			</ul>
+			<h3>研究者</h3>
+			<ul class="points">
+				<li>受領証などのPDFに、サイン欄や記入項目を設定できる</li>
+				<li>管理画面から、または実験用のアプリと連携して、サインの案内を送れる</li>
+				<li>署名済みのPDFを、指定した送り先にメールで受け取れる</li>
+			</ul>
 		</section>
 
 		<section class="split">
-			<p>企画から開発、公開まで、一人で行いました。現在は一部の研究室に提供しています。</p>
-			<p><a class="to-site" href="https://oreisign.com/">おれいサインのサイトを見る</a></p>
+			<h2>つくり方</h2>
+			<p>企画と公開の準備は自分で、開発はすべてClaude Codeで行いました。できたものは別のAIに指摘がなくなるまで確認させ、大事なところは人が判断しています。</p>
+			<figure>
+				<svg class="diagram wide" viewBox="0 0 800 430" role="img" aria-label="おれいサインの構成図。研究者や実験用のアプリが、CloudflareのWorkersに書類の登録と案内の依頼を送る。Workersは、Resendを通して案内と認証コードをサインする方に、署名済みPDFを研究者にメールで送る。サインする方のブラウザは、受け取った書類にサインを合成してWorkersに返す。設定はD1、書類のひな形はR2に置き、PCとスマホの受け渡しにDurable Objectsを使う。">
+				<rect class="g" x="245" y="112" width="310" height="316"/><text x="260" y="134" style="text-anchor:start">Cloudflare</text>
+				<path class="l" d="M300 38H75V141"/><path class="h" d="M0 0-9-5V5z" transform="translate(75 150)rotate(90)"/><text x="188" y="28" style="text-anchor:middle">署名済みPDF</text>
+				<path class="l" d="M500 38H725V141"/><path class="h" d="M0 0-9-5V5z" transform="translate(725 150)rotate(90)"/><text x="612" y="28" style="text-anchor:middle">案内・認証コード</text>
+				<path class="l" d="M400 150V77"/><path class="h" d="M0 0-9-5V5z" transform="translate(400 68)rotate(-90)"/><text x="410" y="100" style="text-anchor:start">メールを依頼</text>
+				<path class="l" d="M150 200H251"/><path class="h" d="M0 0-9-5V5z" transform="translate(260 200)rotate(0)"/><text x="197" y="190" style="text-anchor:middle">書類の登録</text><text x="197" y="220" style="text-anchor:middle">案内の依頼</text>
+				<path class="l" d="M540 184H641"/><path class="h" d="M0 0-9-5V5z" transform="translate(650 184)rotate(0)"/><text x="603" y="174" style="text-anchor:middle">書類</text>
+				<path class="l" d="M650 222H549"/><path class="h" d="M0 0-9-5V5z" transform="translate(540 222)rotate(180)"/><text x="603" y="242" style="text-anchor:middle">合成したPDF</text>
+				<path class="l" d="M304 250V310M400 250V310M496 250V310"/>
+				<rect class="b" x="300" y="8" width="200" height="60"/><text class="t" x="400" y="34.5" style="font-size:16px">Resend</text><text x="400" y="53.5">メールの送信</text>
+				<rect class="b" x="0" y="150" width="150" height="100"/><text class="t" x="75" y="188" style="font-size:16px">研究者</text><text x="75" y="207">管理画面</text><text x="75" y="224">実験用のアプリ</text>
+				<g class="w"><rect class="m" x="260" y="150" width="280" height="100"/><text class="t" x="400" y="188" style="font-size:16px">Workers</text><text x="400" y="207">画面とAPI（Hono）</text><text x="400" y="224">署名済みPDFは中継だけ</text></g>
+				<rect class="b" x="650" y="150" width="150" height="100"/><text class="t" x="725" y="188" style="font-size:16px">サインする方</text><text x="725" y="207">ブラウザで</text><text x="725" y="224">PDFにサインを合成</text>
+				<rect class="b" x="260" y="310" width="88" height="102"/><text class="t" x="304" y="357.5" style="font-size:16px">D1</text><text x="304" y="376.5">設定</text>
+				<rect class="b" x="356" y="310" width="88" height="102"/><text class="t" x="400" y="349" style="font-size:16px">R2</text><text x="400" y="368">書類の</text><text x="400" y="385">ひな形</text>
+				<rect class="b" x="452" y="310" width="88" height="102"/><text class="t" x="496" y="339" style="font-size:14px">Durable</text><text class="t" x="496" y="356" style="font-size:14px">Objects</text><text class="s" x="496" y="375">PCとスマホの</text><text class="s" x="496" y="392">受け渡し</text>
+				</svg>
+				<svg class="diagram narrow" viewBox="0 0 330 500" role="img" aria-label="おれいサインの構成図。研究者や実験用のアプリが、CloudflareのWorkersに書類の登録と案内の依頼を送る。Workersは、Resendを通して案内と認証コードをサインする方に、署名済みPDFを研究者にメールで送る。サインする方のブラウザは、受け取った書類にサインを合成してWorkersに返す。設定はD1、書類のひな形はR2に置き、PCとスマホの受け渡しにDurable Objectsを使う。">
+				<rect class="g" x="0" y="124" width="226" height="250"/><text x="122" y="144" style="text-anchor:middle">Cloudflare</text>
+				<path class="l" d="M40 64V147"/><path class="h" d="M0 0-9-5V5z" transform="translate(40 156)rotate(90)"/><text x="50" y="88" style="text-anchor:start">書類の登録</text><text x="50" y="107" style="text-anchor:start">案内の依頼</text>
+				<path class="l" d="M290 205V73"/><path class="h" d="M0 0-9-5V5z" transform="translate(290 64)rotate(-90)"/><text x="280" y="98" style="text-anchor:end">署名済みPDF</text>
+				<path class="l" d="M214 238H241"/><path class="h" d="M0 0-9-5V5z" transform="translate(250 238)rotate(0)"/>
+				<path class="l" d="M290 271V427"/><path class="h" d="M0 0-9-5V5z" transform="translate(290 436)rotate(90)"/><text x="280" y="400" style="text-anchor:end">案内</text><text x="280" y="419" style="text-anchor:end">認証コード</text>
+				<path class="l" d="M30 374V427"/><path class="h" d="M0 0-9-5V5z" transform="translate(30 436)rotate(90)"/><text x="39" y="410" style="text-anchor:start">書類</text>
+				<path class="l" d="M95 436V383"/><path class="h" d="M0 0-9-5V5z" transform="translate(95 374)rotate(-90)"/><text x="104" y="410" style="text-anchor:start">合成したPDF</text>
+				<path class="l" d="M44 243V266M113 243V266M182 243V266"/>
+				<rect class="b" x="0" y="4" width="330" height="60"/><text class="t" x="165" y="30.5" style="font-size:16px">研究者</text><text x="165" y="49.5">管理画面・実験用のアプリ</text>
+				<g class="w"><rect class="m" x="12" y="156" width="202" height="87"/><text class="t" x="113" y="187.5" style="font-size:16px">Workers</text><text x="113" y="206.5">画面とAPI（Hono）</text><text x="113" y="223.5">署名済みPDFは中継だけ</text></g>
+				<rect class="b" x="250" y="205" width="80" height="66"/><text class="t" x="290" y="234.5" style="font-size:16px">Resend</text><text x="290" y="253.5">メール送信</text>
+				<rect class="b" x="12" y="266" width="64" height="98"/><text class="t" x="44" y="311.5" style="font-size:16px">D1</text><text x="44" y="330.5">設定</text>
+				<rect class="b" x="81" y="266" width="64" height="98"/><text class="t" x="113" y="303" style="font-size:16px">R2</text><text x="113" y="322">書類の</text><text x="113" y="339">ひな形</text>
+				<rect class="b" x="150" y="266" width="64" height="98"/><text class="t" x="182" y="293" style="font-size:13px">Durable</text><text class="t" x="182" y="309" style="font-size:13px">Objects</text><text class="s" x="182" y="328">PCとスマホ</text><text class="s" x="182" y="345">の受け渡し</text>
+				<rect class="b" x="0" y="436" width="330" height="60"/><text class="t" x="165" y="462.5" style="font-size:16px">サインする方</text><text x="165" y="481.5">ブラウザでPDFにサインを合成</text>
+				</svg>
+				<figcaption class="note">署名済みのPDFは、Workersがメモリ上で受け渡すだけで、保存しません。</figcaption>
+			</figure>
+			<p class="action"><a class="to-site" href="https://oreisign.com/">サービスサイトを見る</a></p>
 		</section>
 	</main>
 
