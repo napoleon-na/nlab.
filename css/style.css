@@ -51,7 +51,7 @@ h3{font-size:20px;font-weight:700}
 .works p{margin-top:0}
 #experience .note{margin-top:24px}
 #contact{background:var(--sun)}
-.mail{font-size:clamp(18px,2.6vw,26px);font-weight:700}#contact .note{display:inline-block;color:var(--ink);font-weight:400}
+#contact .note{color:var(--ink)}#contact .note:empty{display:none}
 .site-footer{background:var(--ink);color:#fff;padding:24px var(--pad)}
 /* 下のページ */
 .page-title{background:var(--accent);color:#fff}
@@ -71,7 +71,7 @@ section>h3+p{margin-top:8px}
 .points{list-style:disc;padding-left:1.3em;margin-top:8px}
 .points li+li{margin-top:4px}
 /* 構成図 */
-figure{margin:32px 0 0}
+figure{margin:16px 0 0}
 figcaption{margin-top:12px}
 .diagram{overflow:visible;display:block;width:100%;height:auto}
 .diagram text{font-size:13px;fill:var(--ink);text-anchor:middle}
@@ -85,6 +85,7 @@ figcaption{margin-top:12px}
 .diagram .h{fill:var(--accent)}
 .narrow{display:none}
 .to-site{display:inline-flex;gap:32px;background:var(--accent);color:#fff;text-decoration:none;padding:14px 18px;font-weight:700;line-height:1.5}
+button.to-site{border:0;border-radius:0;font-family:inherit;font-size:inherit;cursor:pointer}
 .to-site::after{content:"→"}
 .to-site:hover{background:var(--accent-dark)}
 .profile{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:start}

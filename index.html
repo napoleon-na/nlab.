@@ -98,7 +98,17 @@
 			<h2>ご相談</h2>
 			<p>現在は会社員として働きながら大学院にも通っているため、新しいご依頼の受付はお休みしています。</p>
 			<p>「こういうことは頼めるのかな」というご質問や、受付再開の時期についてのお問い合わせは歓迎です。<br>お気軽にメールでご連絡ください。</p>
-			<p class="mail">napoleon.na1120★gmail.com<span class="note">（★を@に変えてください）</span></p>
+			<p class="action"><button class="to-site" id="mail" type="button">メールで問い合わせる</button></p>
+			<p class="note" id="mail-address" role="status"></p>
+			<noscript><p class="note">メールアドレスの表示には、JavaScriptを有効にしてください。</p></noscript>
+			<script>
+				// 迷惑メール対策：アドレスはHTMLに書かず、ボタンを押したときだけ組み立てる
+				document.getElementById('mail').addEventListener('click', () => {
+					const address = ['gmail.com', 'na1120', 'napoleon'].reverse().join('.').replace(/\.(?=gmail)/, '@');
+					document.getElementById('mail-address').textContent = 'メールソフトが開かないときは、こちらへお送りください：' + address;
+					location.href = 'mailto:' + address + '?subject=' + encodeURIComponent('N Lab.へのお問い合わせ');
+				});
+			</script>
 		</section>
 	</main>
 
