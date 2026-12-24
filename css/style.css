@@ -18,7 +18,7 @@ a{color:var(--accent);text-underline-offset:.25em}
 .site-header li a:hover,.site-header [aria-current]{text-decoration:underline;text-decoration-thickness:2px}
 .brand{font-weight:700;font-size:20px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-:root{--bg:#fff;--ink:#17231e;--soft:#53615a;--accent:#0c5c43;--sun:#ffd23f;--line:#cfd9d3;--accent-dark:#08432f;--tint:#edf4ef;
+:root{--bg:#fff;--ink:#17231e;--soft:#53615a;--accent:#1b5e34;--sun:#ffd23f;--line:#cfd9d3;--accent-dark:#134525;--tint:#eef4ee;
 --font-heading:"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;--font-body:var(--font-heading)}
 :root{--pad:max(24px,calc((100vw - 1080px)/2))}
 .site-header{background:var(--accent);color:#fff;padding:14px var(--pad)}
