@@ -115,7 +115,8 @@
 	</main>
 
 	<footer class="site-footer">
-		<p><small>© 2013-2026 N Lab.</small></p>
+		<p><small>© 2013-<span id="year">2026</span> N Lab.</small></p>
 	</footer>
+	<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
