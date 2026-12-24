@@ -85,7 +85,35 @@ figcaption{margin-top:12px}
 .diagram .h{fill:var(--accent)}
 .narrow{display:none}
 .to-site{display:inline-flex;gap:32px;background:var(--accent);color:#fff;text-decoration:none;padding:14px 18px;font-weight:700;line-height:1.5}
-button.to-site{border:0;border-radius:0;font-family:inherit;font-size:inherit;cursor:pointer}
+.text-link{position:relative;display:inline-flex;align-items:center;gap:8px;border:0;border-bottom:1px solid var(--accent);border-radius:0;padding:0;background:none;font:inherit;font-weight:700;line-height:1.5;color:var(--accent);cursor:pointer}
+.text-link:hover{box-shadow:0 1px 0 var(--accent)}
+.text-link svg{pointer-events:none}
+.letter{z-index:1;fill:var(--sun);stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.post{position:absolute;left:calc(100% + 90px);bottom:-1px;fill:currentColor;transform:scale(0);transform-origin:50% 100%}
+.post .slot{fill:var(--sun)}.post .mark{fill:none;stroke:var(--sun);stroke-width:2}
+/* ポストが出てきて、封筒が飛び込み、左端から戻ってくる */
+#contact{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+.text-link:is(:hover,:focus-visible) .letter{animation:letter 2s}
+.text-link:is(:hover,:focus-visible) .post{animation:post 2s}}
+/* 6em は「お問い合わせ」の幅、残りは投函口までの距離 */
+@keyframes letter{
+0%,14%{transform:none;animation-timing-function:ease-out}
+25%{transform:translateX(-12px) rotate(-10deg);animation-timing-function:cubic-bezier(.6,0,.9,.5)}
+41%{transform:translate(calc(6em + 96px),-36px) rotate(-6deg) skewX(-16deg) scaleX(1.3);animation-timing-function:ease-out}
+47%{transform:translate(calc(6em + 127px),-29px) scale(.7,.15);opacity:1;animation-timing-function:step-end}
+48%{transform:translateX(calc(-1*var(--pad) - 40px));opacity:0;animation-timing-function:step-end}
+72%{transform:translateX(calc(-1*var(--pad) - 40px)) skewX(-12deg);opacity:1;animation-timing-function:cubic-bezier(.1,.7,.3,1)}
+93%{transform:translateX(7px);animation-timing-function:ease-in-out}
+100%{transform:none}}
+@keyframes post{
+0%{transform:scale(0)}
+11%{transform:scale(.95,1.12)}
+17%,46%{transform:none}
+51%{transform:scale(1.14,.86)}
+57%{transform:scale(.95,1.07)}
+63%,74%{transform:none}
+82%,100%{transform:scale(0)}}
 .to-site::after{content:"→"}
 .to-site:hover{background:var(--accent-dark)}
 .profile{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:start}

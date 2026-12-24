@@ -97,12 +97,12 @@
 		<section id="contact">
 			<h2>ご相談</h2>
 			<p>現在は会社員として働きながら大学院にも通っているため、新しいご依頼の受付はお休みしています。</p>
-			<p>「こういうことは頼めるのかな」というご質問や、受付再開の時期についてのお問い合わせは歓迎です。<br>お気軽にメールでご連絡ください。</p>
-			<p class="action"><button class="to-site" id="mail" type="button">メールで問い合わせる</button></p>
+			<p>「こういうことは頼めるのかな」というご質問や、受付再開の時期についてのお問い合わせは歓迎です。<br>お気軽にご連絡ください。</p>
+			<p><button class="text-link" id="mail" type="button"><svg class="letter" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 5.5h18v13H3zM3.5 6l8.5 7 8.5-7"/></svg>お問い合わせ<svg class="post" viewBox="0 0 32 48" width="36" height="54" aria-hidden="true"><path d="M13 34h6v14h-6z"/><path d="M2 10a8 8 0 0 1 8-8h12a8 8 0 0 1 8 8v26H2z"/><path class="slot" d="M7 10h18v3.5H7z"/><path class="mark" d="M11 19.5h10M11 23.5h10M16 23.5v8"/></svg></button></p>
 			<p class="note" id="mail-address" role="status"></p>
 			<noscript><p class="note">メールアドレスの表示には、JavaScriptを有効にしてください。</p></noscript>
 			<script>
-				// 迷惑メール対策：アドレスはHTMLに書かず、ボタンを押したときだけ組み立てる
+				// 迷惑メール対策：アドレスはHTMLに書かず、リンクを押したときだけ組み立てる
 				document.getElementById('mail').addEventListener('click', () => {
 					const address = ['gmail.com', 'na1120', 'napoleon'].reverse().join('.').replace(/\.(?=gmail)/, '@');
 					document.getElementById('mail-address').textContent = 'メールソフトが開かないときは、こちらへお送りください：' + address;
