@@ -22,7 +22,7 @@ a{color:var(--accent);text-underline-offset:.25em}
 .brand{font-weight:700;font-size:20px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 :root{--bg:#fff;--ink:#17231e;--soft:#53615a;--accent:#1b5e34;--sun:#ffd23f;--line:#cfd9d3;--accent-dark:#134525;--tint:#eef4ee;
---font-heading:"FOT-筑紫ゴシック Pro B","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;--font-body:"FOT-筑紫ゴシック Pr5 R","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
+--font-heading:"FP-ヒラギノ角ゴ StdN W7","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;--font-body:"FP-ヒラギノ角ゴ ProN W4","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif}
 :root{--pad:max(24px,calc((100vw - 1080px)/2))}
 .site-header{background:var(--accent);color:#fff;padding:14px var(--pad)}
 .site-header :focus-visible{outline-color:var(--sun)}
