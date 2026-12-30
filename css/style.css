@@ -131,4 +131,4 @@ figcaption{margin-top:12px}
 .split{grid-template-columns:minmax(0,1fr)}.split>*,.split>h2{grid-column:1;grid-row:auto}.split>h2{margin-bottom:20px}
 .profile{grid-template-columns:1fr;gap:28px}.profile>img{width:180px}.facts div{grid-template-columns:5em 1fr}
 .values,#product .product,.works>div{grid-template-columns:1fr}#product .product{gap:24px}}
-@media(max-width:480px){.hero br{display:none}.hero h1{font-size:clamp(30px,9.6vw,44px)}.site-header ul{gap:4px 14px;font-size:16px}.profile .links a{padding-inline:12px;gap:4px}}
+@media(max-width:480px){.site-header{position:relative}.site-header [hreflang=en]{position:absolute;top:14px;right:var(--pad);font-size:16px}.hero br{display:none}.hero h1{font-size:clamp(30px,9.6vw,44px)}.site-header ul{gap:4px 14px;font-size:16px}.profile .links a{padding-inline:12px;gap:4px}}
